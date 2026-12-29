@@ -1,45 +1,36 @@
-# Dev-Detective — GitHub Profile Explorer
+# Dev-Detective | GitHub Explorer
 
-A responsive GitHub developer explorer built with HTML, CSS and Vanilla JavaScript. It uses the official GitHub REST API to search public profiles, show the five most recently updated repositories, and compare developers by total public repository stars.
+Responsive GitHub profile explorer built with HTML, CSS and Vanilla JavaScript. No build step, framework, API key or backend is required.
 
 ## Features
-- Search public GitHub users by username.
-- Display avatar, name, username, bio, join date, location, followers and portfolio link.
-- Loading, not-found, general error and API rate-limit states.
-- Show the five most recently updated public repositories.
-- Format API timestamps into readable dates.
-- Battle Mode uses `Promise.all()` and `reduce()` to compare public repository stars.
-- Responsive mobile and desktop layout.
-- No framework, build step or API key required.
+- Search public GitHub profiles; show avatar, bio, location, join date, portfolio and profile statistics.
+- Display five most recently updated repositories with language, stars, forks and update date.
+- Calculate total stars and forks across all public repositories using GitHub pagination (100 per page and Link-header traversal).
+- Battle Mode compares stars, followers, public repositories and forks. Each category win earns 1 point; a tie earns 0.5 point. All categories have equal weight.
+- Shareable profile URLs such as `?user=octocat`, with browser back/forward support.
+- Last five searches stored locally with a clear-history action.
+- Top language and most-starred repository insights.
+- Clear invalid username, 404, network and GitHub rate-limit errors.
 
 ## Run locally
-Because this project uses JavaScript ES modules, serve the folder over HTTP:
+Serve this directory using any static web server, then open the local URL. For example: `python -m http.server 5500`.
 
-```bash
-python -m http.server 5500
-```
+## Netlify
+Connect this repository to Netlify. Leave build command blank and set publish directory to `.`.
 
-Open `http://localhost:5500`.
-
-## GitHub Pages
-1. Open repository Settings → Pages.
-2. Select GitHub Actions as the deployment source.
-3. The included workflow publishes the root folder when changes are pushed to `main`.
-
-## API
-- `GET https://api.github.com/users/{username}`
-- `GET {repos_url}?per_page=100&sort=updated&direction=desc`
-
-Unauthenticated API requests have a rate limit. Do not put a personal access token in frontend JavaScript.
+## GitHub API
+Uses unauthenticated public REST endpoints. GitHub imposes per-IP rate limits; the app displays a specific retry-later message. No token is embedded in frontend code. Complete repository lists are fetched page by page.
 
 ## Project structure
-```text
+```
 index.html
 css/style.css
 js/app.js
 js/github-api.js
 js/battle.js
-.github/workflows/pages.yml
-Prompts.md
 README.md
+Prompts.md
+.github/workflows/pages.yml
 ```
+
+Battle scores are an entertainment comparison of public activity, not a measure of engineering ability.
